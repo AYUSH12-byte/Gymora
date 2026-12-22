@@ -1,0 +1,19 @@
+{
+  "name": "gymora-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Gymora Gym Management System",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": [
+    "gymora",
+    "gym-management",
+    "express",
+    "mongodb"
+  ],
+  "author": "Ayush Chaudhari",
+  "license": "ISC"
+}
