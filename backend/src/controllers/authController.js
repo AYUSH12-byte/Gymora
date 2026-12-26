@@ -210,3 +210,16 @@ export const getCurrentUser = async (req, res) => {
     });
   }
 };
+
+
+export const getRoleDashboard = async (req, res) => {
+  return res.status(200).json({
+    success: true,
+    message: `${req.user.role} dashboard accessed successfully`,
+    data: {
+      userId: req.user._id,
+      fullName: req.user.fullName,
+      role: req.user.role,
+    },
+  });
+};
