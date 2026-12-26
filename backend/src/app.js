@@ -1,7 +1,10 @@
+
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 
@@ -30,5 +33,8 @@ app.get("/api/health", (req, res) => {
     environment: process.env.NODE_ENV
   });
 });
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
 
 export default app;
