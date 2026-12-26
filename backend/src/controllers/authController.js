@@ -181,3 +181,32 @@ export const loginUser = async (req, res) => {
     });
   }
 };
+
+
+export const getCurrentUser = async (req, res) => {
+  try {
+    return res.status(200).json({
+      success: true,
+      message: "User profile retrieved successfully",
+      data: {
+        user: {
+          id: req.user._id,
+          fullName: req.user.fullName,
+          email: req.user.email,
+          phone: req.user.phone,
+          role: req.user.role,
+          status: req.user.status,
+          profileImage: req.user.profileImage,
+          createdAt: req.user.createdAt,
+        },
+      },
+    });
+  } catch (error) {
+    console.error("Get Profile Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+};
